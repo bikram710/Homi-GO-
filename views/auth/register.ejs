@@ -1,0 +1,97 @@
+<%- include('../partials/header') %>
+
+<div style="
+  min-height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1950&q=80');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px;
+  position: relative;
+">
+
+  <!-- Dark Overlay -->
+  <div style="
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+  "></div>
+
+  <!-- Registration Form Container -->
+  <div style="
+    position: relative;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 40px 35px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 500px;
+    color: #fff;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+  ">
+
+    <h2 style="text-align: center; margin-bottom: 25px; font-size: 28px;">📝 Create an Account</h2>
+
+    <% if (error) { %>
+      <p style="color: #ff6b6b; text-align: center; margin-bottom: 15px;"><%= error %></p>
+    <% } %>
+
+    <form action="/auth/register" method="POST">
+      <input type="text" name="name" placeholder="Full Name" required style="margin-bottom: 12px; padding: 10px; border-radius: 8px; width: 100%; border: none;" />
+      <input type="email" name="email" placeholder="Email" required style="margin-bottom: 12px; padding: 10px; border-radius: 8px; width: 100%; border: none;" />
+      <input type="password" name="password" placeholder="Password" required style="margin-bottom: 12px; padding: 10px; border-radius: 8px; width: 100%; border: none;" />
+
+      <select name="role" id="role" onchange="toggleProviderFields()" required style="margin-bottom: 20px; padding: 10px; border-radius: 8px; width: 100%; border: none;">
+        <option value="">Select Role</option>
+        <option value="customer">Customer</option>
+        <option value="provider">Service Provider</option>
+      </select>
+
+      <div id="provider-fields" style="display:none; margin-bottom: 12px;">
+        <input type="text" name="phone" placeholder="Phone Number" style="margin-bottom: 10px; padding: 10px; border-radius: 8px; width: 100%; border: none;" />
+        <input type="text" name="address" placeholder="Address" style="margin-bottom: 10px; padding: 10px; border-radius: 8px; width: 100%; border: none;" />
+        <input type="text" name="servicesOffered" placeholder="Services Offered (comma separated)" style="margin-bottom: 10px; padding: 10px; border-radius: 8px; width: 100%; border: none;" />
+        <input type="text" name="serviceDescription" placeholder="Short Service Description" style="margin-bottom: 10px; padding: 10px; border-radius: 8px; width: 100%; border: none;" />
+        <input type="text" name="availability" placeholder="Availability (e.g., Mon-Fri 9am-5pm)" style="padding: 10px; border-radius: 8px; width: 100%; border: none;" />
+      </div>
+
+      <button type="submit" style="
+        width: 100%;
+        padding: 12px;
+        background-color: #00bcd4;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      " onmouseover="this.style.backgroundColor='#0198a0'"
+         onmouseout="this.style.backgroundColor='#00bcd4'">
+        ✅ Register
+      </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px; color: #ccc; font-size: 14px;">
+      Already have an account?
+      <a href="/auth/login" style="color: #00bcd4; text-decoration: none;">Login here</a>
+    </p>
+
+  </div>
+</div>
+
+<script>
+  function toggleProviderFields() {
+    const role = document.getElementById('role').value;
+    const providerFields = document.getElementById('provider-fields');
+    providerFields.style.display = (role === 'provider') ? 'block' : 'none';
+  }
+</script>
+
+<%- include('../partials/footer') %>

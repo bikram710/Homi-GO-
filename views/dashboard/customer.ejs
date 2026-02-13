@@ -1,0 +1,104 @@
+<%- include('../partials/header') %>
+
+<div style="
+  min-height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1581090700227-1e8e0c91299e?auto=format&fit=crop&w=1950&q=80');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+">
+
+  <!-- Overlay -->
+  <div style="
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+  "></div>
+
+  <div style="
+    position: relative;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 40px 50px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 700px;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+  ">
+
+    <h2 style="font-size: 30px; margin-bottom: 10px;">
+      Welcome, <%= user?.name || 'Customer' %> 👋
+    </h2>
+
+    <p style="color: #dcdcdc; margin-bottom: 20px;">
+      <strong>Email:</strong> <%= user?.email || 'Not available' %>
+    </p>
+
+    <hr style="border-color: rgba(255,255,255,0.2); margin: 20px 0;">
+
+    <div>
+      <h3 style="margin-bottom: 15px;">🚀 Quick Actions</h3>
+      <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+        <li style="margin-bottom: 15px;">
+          <a href="/customer/services" style="
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #00bcd4;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+          " onmouseover="this.style.backgroundColor='#0198a0'"
+             onmouseout="this.style.backgroundColor='#00bcd4'">
+            🔍 Browse Services
+          </a>
+        </li>
+
+        <li style="margin-bottom: 15px;">
+          <a href="/customer/bookings" style="
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #6c63ff;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+          " onmouseover="this.style.backgroundColor='#554fd8'"
+             onmouseout="this.style.backgroundColor='#6c63ff'">
+            📖 View My Bookings
+          </a>
+        </li>
+
+        <li>
+          <a href="/logout" style="
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+          " onmouseover="this.style.backgroundColor='#b52a37'"
+             onmouseout="this.style.backgroundColor='#dc3545'">
+            🚪 Logout
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

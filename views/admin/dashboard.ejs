@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+
+<h2>Admin Dashboard</h2>
+<h3>All Users</h3>
+<ul>
+  <% users.forEach(user => { %>
+    <li><%= user.name %> - <%= user.email %> - <%= user.role %></li>
+  <% }) %>
+</ul>
+
+<h3>All Services</h3>
+<ul>
+  <% services.forEach(service => { %>
+    <li>
+      <strong><%= service.title %></strong> - 
+      <%= service.category %> - 
+      ₹<%= service.price %> - 
+      Provider: <%= service.provider.name %>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('../partials/footer') %>

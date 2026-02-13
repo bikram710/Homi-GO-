@@ -1,0 +1,88 @@
+<%- include('../partials/header') %>
+
+<div style="
+  min-height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1950&q=80');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+">
+
+  <!-- Overlay -->
+  <div style="
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+  "></div>
+
+  <div style="
+    position: relative;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 40px 50px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 850px;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+  ">
+
+    <h2 style="font-size: 30px; margin-bottom: 10px;">
+      Welcome, <%= user.name %> 👋
+    </h2>
+
+    <div style="margin: 20px 0;">
+      <a href="/provider/add-service" style="
+        display: inline-block;
+        padding: 12px 28px;
+        background-color: #00bcd4;
+        color: white;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      "
+      onmouseover="this.style.backgroundColor='#0198a0'"
+      onmouseout="this.style.backgroundColor='#00bcd4'">
+        ➕ Add New Service
+      </a>
+    </div>
+
+    <h3 style="margin-top: 30px;">📋 Your Services:</h3>
+
+    <% if (services.length === 0) { %>
+      <p style="color: #ccc;">You haven't added any services yet.</p>
+    <% } else { %>
+      <ul style="list-style: none; padding: 0; margin-top: 20px;">
+        <% services.forEach(service => { %>
+          <li style="
+            background-color: rgba(255,255,255,0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.08);
+          ">
+            <strong style="font-size: 20px;"><%= service.title %></strong><br>
+            <p style="margin: 5px 0;"><%= service.description %></p>
+            <p style="color: #ccc; margin-bottom: 0;">
+              ₹<%= service.price %> | <%= service.availability %> | <%= service.category %>
+            </p>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

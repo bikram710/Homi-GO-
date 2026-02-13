@@ -1,0 +1,114 @@
+<%- include('../partials/header') %>
+
+<style>
+  .services-bg {
+    min-height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1581090700227-1e8d1788216b?auto=format&fit=crop&w=1950&q=80');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    padding: 40px;
+    color: white;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+  }
+
+  .content-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .service-card {
+    margin-bottom: 30px;
+    padding: 25px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 15px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .book-btn {
+    padding: 12px 30px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .book-btn:hover {
+    background-color: #1f7e38;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  input, select {
+    padding: 10px;
+    margin-top: 4px;
+    border-radius: 8px;
+    border: none;
+    width: 100%;
+  }
+</style>
+
+<div class="services-bg">
+  <div class="overlay"></div>
+
+  <div class="content-wrapper">
+    <h2 style="text-align: center; font-size: 32px; margin-bottom: 30px;">🛠️ Available Services</h2>
+
+    <% if (services.length === 0) { %>
+      <p style="text-align: center; color: #ccc;">No services available.</p>
+    <% } else { %>
+      <ul style="list-style: none; padding: 0;">
+        <% services.forEach(service => { %>
+          <li class="service-card">
+            <h3 style="font-size: 24px; margin-bottom: 8px;">
+              <%= service.title %> - ₹<%= service.price %>
+            </h3>
+
+            <p style="margin-bottom: 6px;"><%= service.description %></p>
+            <p style="color: #ccc;"><strong>Category:</strong> <%= service.category %></p>
+            <p style="color: #ccc;"><strong>Provider:</strong> <%= service.provider?.name || service.provider %></p>
+
+            <form method="POST" action="/customer/book/<%= service._id %>" style="margin-top: 20px;">
+              <div style="margin-bottom: 12px;">
+                <label for="date">📅 Select Date:</label>
+                <input type="date" name="date" required>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <label for="timeSlot">⏰ Select Time Slot:</label>
+                <select name="timeSlot" required>
+                  <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+                  <option value="12:00 PM - 2:00 PM">12:00 PM - 2:00 PM</option>
+                  <option value="2:00 PM - 4:00 PM">2:00 PM - 4:00 PM</option>
+                  <option value="4:00 PM - 6:00 PM">4:00 PM - 6:00 PM</option>
+                </select>
+              </div>
+
+              <button type="submit" class="book-btn">✅ Book Now</button>
+            </form>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

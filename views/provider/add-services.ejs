@@ -1,0 +1,114 @@
+<%- include('../partials/header') %>
+
+<div style="
+  min-height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1596079890731-9d3f7f4f3a59?auto=format&fit=crop&w=1950&q=80');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px;
+  position: relative;
+">
+
+  <!-- Dark overlay -->
+  <div style="
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+  "></div>
+
+  <div style="
+    position: relative;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 40px 50px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 600px;
+    color: #fff;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+  ">
+
+    <h2 style="text-align: center; margin-bottom: 30px; font-size: 28px;">
+      ➕ Add New Service
+    </h2>
+
+    <form action="/provider/add-service" method="POST">
+      <label style="display: block; margin-bottom: 6px;">Title:</label>
+      <input type="text" name="title" required style="
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+      ">
+
+      <label style="display: block; margin-bottom: 6px;">Description:</label>
+      <textarea name="description" required style="
+        width: 100%;
+        padding: 10px;
+        height: 100px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+      "></textarea>
+
+      <label style="display: block; margin-bottom: 6px;">Category:</label>
+      <input type="text" name="category" required style="
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+      ">
+
+      <label style="display: block; margin-bottom: 6px;">Price (₹):</label>
+      <input type="number" name="price" required style="
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+      ">
+
+      <label style="display: block; margin-bottom: 6px;">Availability:</label>
+      <input type="text" name="availability" placeholder="e.g., Available, Busy" required style="
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 25px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+      ">
+
+      <button type="submit" style="
+        width: 100%;
+        padding: 12px;
+        background-color: #00bcd4;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s ease;
+      " onmouseover="this.style.backgroundColor='#0198a0'"
+         onmouseout="this.style.backgroundColor='#00bcd4'">
+        ✅ Add Service
+      </button>
+    </form>
+
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

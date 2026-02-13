@@ -1,0 +1,106 @@
+<%- include('../partials/header') %>
+
+<style>
+  .booking-wrapper {
+    min-height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1581090700227-1e8e30e3f19b?auto=format&fit=crop&w=1950&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+  }
+
+  .booking-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    padding: 30px;
+  }
+
+  .booking-item {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.04);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+  }
+
+  .status-confirmed {
+    background-color: #28a745;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 5px;
+  }
+
+  .status-pending {
+    background-color: #ffc107;
+    color: black;
+    padding: 2px 10px;
+    border-radius: 5px;
+  }
+
+  .status-cancelled {
+    background-color: #dc3545;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 5px;
+  }
+
+  .status-other {
+    background-color: #6c757d;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 5px;
+  }
+</style>
+
+<div class="booking-wrapper">
+  <div class="overlay"></div>
+
+  <div class="booking-content">
+    <h2 style="margin-bottom: 20px;">📖 My Bookings</h2>
+
+    <% if (bookings.length === 0) { %>
+      <p style="color: #ccc;">You have no bookings yet.</p>
+    <% } else { %>
+      <ul style="list-style: none; padding: 0;">
+        <% bookings.forEach(b => {
+          const statusClass = 
+            b.status === 'confirmed' ? 'status-confirmed' :
+            b.status === 'pending' ? 'status-pending' :
+            b.status === 'cancelled' ? 'status-cancelled' : 'status-other';
+        %>
+          <li class="booking-item">
+            <p><strong>🛠️ Service:</strong> <%= b.service?.title || 'N/A' %></p>
+            <p><strong>👨‍🔧 Provider:</strong> <%= b.service?.provider?.name || 'N/A' %></p>
+            <p><strong>📅 Date:</strong> <%= b.date ? new Date(b.date).toDateString() : 'Not set' %></p>
+            <p><strong>⏰ Time Slot:</strong> <%= b.timeSlot || 'Not set' %></p>
+            <p><strong>Status:</strong> <span class="<%= statusClass %>">
+              <%= b.status.charAt(0).toUpperCase() + b.status.slice(1) %>
+            </span></p>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

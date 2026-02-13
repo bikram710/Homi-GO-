@@ -1,0 +1,15 @@
+<nav style="background: #333; padding: 15px;">
+  <a href="/" style="color: white; margin-right: 20px;">Home</a>
+
+  <% if (!user) { %>
+    <a href="/auth/login" style="color: white; margin-right: 20px;">Login</a>
+    <a href="/auth/register" style="color: white;">Register</a>
+  <% } else { %>
+    <% if (user.role === 'provider') { %>
+      <a href="/provider/dashboard" style="color: white; margin-right: 20px;">Provider Dashboard</a>
+    <% } else if (user.role === 'customer') { %>
+      <a href="/customer/dashboard" style="color: white; margin-right: 20px;">Customer Dashboard</a>
+    <% } %>
+    <a href="/auth/logout" style="color: white;">Logout</a>
+  <% } %>
+</nav>
